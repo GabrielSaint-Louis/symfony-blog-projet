@@ -1,0 +1,40 @@
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/.env.dev
+/config/secrets/prod/prod.decrypt.private.php
+/config/reference.php
+/public/bundles/
+/var/
+/vendor/
+.env
+###< symfony/framework-bundle ###
+
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+###< phpunit/phpunit ###
+
+###> symfony/asset-mapper ###
+/public/assets/
+/assets/vendor/
+###< symfony/asset-mapper ###
+
+###> lexik/jwt-authentication-bundle ###
+/config/jwt/*.pem
+###< lexik/jwt-authentication-bundle ###
+
+###> docker ###
+/compose.override.yaml
+###< docker ###
+
+# User uploads (runtime data)
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Media files (provide your own, see README)
+/assets/jukebox/sounds/*
+!/assets/jukebox/sounds/.gitkeep
+/assets/jukebox/images/*
+!/assets/jukebox/images/.gitkeep
