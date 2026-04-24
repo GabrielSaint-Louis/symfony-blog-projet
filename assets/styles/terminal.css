@@ -1,0 +1,220 @@
+/* Terminal specific styles */
+.terminal-container {
+    background-color: #0d0d0d;
+    color: #ffffff;
+    /* text-white */
+    font-family: 'Courier New', Courier, monospace;
+    min-height: 100vh;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    font-size: 1.1rem;
+}
+
+.terminal-container div,
+.terminal-container span,
+.terminal-container p,
+.terminal-container input {
+    color: #ffffff;
+}
+
+.terminal-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(0deg,
+            rgba(0, 0, 0, 0.15),
+            rgba(0, 0, 0, 0.15) 1px,
+            transparent 1px,
+            transparent 2px);
+}
+
+
+.terminal-content {
+    margin-bottom: 1rem;
+}
+
+.entry {
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+.input-line {
+    display: flex;
+    align-items: center;
+}
+
+.prompt {
+    margin-right: 0.5rem;
+    white-space: nowrap;
+}
+
+.prompt .user {
+    color: #22c55e !important;
+    /* text-green-500 */
+    font-weight: bold;
+}
+
+.prompt .path {
+    color: #3b82f6 !important;
+    /* text-blue-500 */
+}
+
+.terminal-input {
+    background: transparent;
+    border: none;
+    color: #ffffff !important;
+    font-family: inherit;
+    font-size: inherit;
+    flex-grow: 1;
+    outline: none;
+    box-shadow: none;
+}
+
+.text-green-400 {
+    color: #4ade80 !important;
+}
+
+.text-green-300 {
+    color: #86efac !important;
+}
+
+.text-red-400 {
+    color: #f87171 !important;
+}
+
+.text-yellow-300 {
+    color: #fde047 !important;
+}
+
+.text-blue-400 {
+    color: #60a5fa !important;
+}
+
+/* Game Overlay */
+.game-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    backdrop-filter: blur(5px);
+}
+
+.game-window {
+    background-color: #1a1a1a;
+    border: 2px solid #22c55e;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+    text-align: center;
+    max-width: 90vw;
+}
+
+.game-title {
+    color: #22c55e;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.btn-terminal {
+    background-color: #22c55e;
+    color: black;
+    border: none;
+    padding: 0.5rem 1rem;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 0.5rem;
+    transition: background-color 0.2s;
+    border-radius: 4px;
+}
+
+.btn-terminal:hover {
+    background-color: #16a34a;
+}
+
+.btn-terminal-danger {
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 0.5rem;
+    transition: background-color 0.2s;
+    border-radius: 4px;
+}
+
+.btn-terminal-danger:hover {
+    background-color: #dc2626;
+}
+
+.terminal-select {
+    background-color: #333;
+    color: white;
+    border: 1px solid #555;
+    padding: 0.5rem;
+    border-radius: 4px;
+    font-family: inherit;
+    margin-right: 0.5rem;
+}
+
+/* Tic Tac Toe */
+.tictactoe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.tictactoe-cell {
+    width: 60px;
+    height: 60px;
+    background-color: #333;
+    border: 2px solid #22c55e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tictactoe-cell:hover:not(.disabled) {
+    background-color: #14532d;
+}
+
+/* 2048 */
+.grid-2048 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    background-color: #bbada0;
+    padding: 0.5rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.cell-2048 {
+    width: 60px;
+    height: 60px;
+    background-color: #cdc1b4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #776e65;
+    border-radius: 3px;
+}
