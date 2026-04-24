@@ -1,0 +1,39 @@
+{% extends 'course/_layout.html.twig' %}
+
+{% block title %}Geographie - Go go go Gabriel{% endblock %}
+
+{% block breadcrumb %}
+	<li class="breadcrumb-item active">Geographie</li>
+{% endblock %}
+
+{% block course_content %}
+	<div class="text-center mb-5">
+		<span style="font-size: 4rem;">🌍</span>
+		<h1 class="fw-bold mt-3">Quiz Geographie</h1>
+		<p class="text-muted fs-5">Choisissez un type de quiz et testez vos connaissances.</p>
+	</div>
+
+	<div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+		<div class="col">
+			<a href="{{ path('app_course_geography_capitals') }}" class="course-activity-card h-100">
+				<div class="activity-icon">🏛️</div>
+				<h5 class="fw-bold">Capitales</h5>
+				<p class="text-muted small mb-0">Trouvez la capitale de chaque pays. 10 questions chronometrees avec QCM.</p>
+			</a>
+		</div>
+		<div class="col">
+			<a href="{{ path('app_course_geography_flags') }}" class="course-activity-card h-100">
+				<div class="activity-icon">🏁</div>
+				<h5 class="fw-bold">Drapeaux</h5>
+				<p class="text-muted small mb-0">Identifiez les pays a partir de leurs drapeaux. Images haute qualite.</p>
+			</a>
+		</div>
+		<div class="col">
+			<a href="{{ path('app_course_geography_map') }}" class="course-activity-card h-100">
+				<div class="activity-icon">🗺️</div>
+				<h5 class="fw-bold">Carte</h5>
+				<p class="text-muted small mb-0">Un pays est mis en surbrillance sur la carte. Devinez lequel !</p>
+			</a>
+		</div>
+	</div>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends 'course/_layout.html.twig' %}
+
+{% block title %}Nombres Japonais - Japonais{% endblock %}
+
+{% block breadcrumb %}
+	<li class="breadcrumb-item"><a href="{{ path('app_course_japanese') }}">Japonais</a></li>
+	<li class="breadcrumb-item active">Nombres</li>
+{% endblock %}
+
+{% block course_content %}
+	<div class="row justify-content-center">
+		<div class="col-lg-8">
+			<div
+				data-controller="number-practice"
+				data-number-practice-numbers-value="{{ numbers|json_encode|e('html_attr') }}"
+				data-number-practice-mode-value="number_to_kanji">
+
+				<h4 class="fw-bold text-center mb-4">
+					<i class="bi bi-123 me-2"></i>Nombres Japonais
+				</h4>
+
+				{# Mode selector #}
+				<div class="d-flex justify-content-center gap-2 mb-4 flex-wrap">
+					<button type="button" class="btn btn-sm btn-outline-primary active"
+						value="number_to_kanji"
+						data-number-practice-target="modeSelector"
+						data-action="click->number-practice#changeMode">
+						Nombre → Kanji
+					</button>
+					<button type="button" class="btn btn-sm btn-outline-primary"
+						value="kanji_to_reading"
+						data-number-practice-target="modeSelector"
+						data-action="click->number-practice#changeMode">
+						Kanji → Lecture
+					</button>
+					<button type="button" class="btn btn-sm btn-outline-primary"
+						value="number_to_reading"
+						data-number-practice-target="modeSelector"
+						data-action="click->number-practice#changeMode">
+						Nombre → Lecture
+					</button>
+				</div>
+
+				{# Score #}
+				<div class="d-flex justify-content-center gap-4 mb-4">
+					<div class="text-center">
+						<small class="text-muted d-block">Correct</small>
+						<span class="fw-bold fs-5 text-success" data-number-practice-target="scoreDisplay">0</span>
+					</div>
+					<div class="text-center">
+						<small class="text-muted d-block">Total</small>
+						<span class="fw-bold fs-5" data-number-practice-target="totalDisplay">0</span>
+					</div>
+				</div>
+
+				{# Progress bar #}
+				<div class="quiz-progress-bar mb-2">
+					<div class="quiz-progress-fill" data-number-practice-target="progressFill" style="width: 0%"></div>
+				</div>
+				<p class="text-muted small text-center mb-4" data-number-practice-target="progressText">1 / {{ numbers|length }}</p>
+
+				{# Prompt #}
+				<div class="card border-0 shadow-sm p-4 mb-4 text-center">
+					<div class="number-display" data-number-practice-target="prompt">1</div>
+				</div>
+
+				{# Input #}
+				<div class="d-flex justify-content-center gap-2 mb-3">
+					<input type="text"
+						class="form-control number-input"
+						placeholder="Votre reponse..."
+						data-number-practice-target="input"
+						autocomplete="off">
+					<button type="button" class="btn btn-primary" data-action="click->number-practice#checkAnswer">
+						<i class="bi bi-check-lg"></i>
+					</button>
+					<button type="button" class="btn btn-outline-secondary" data-action="click->number-practice#skip" title="Passer">
+						<i class="bi bi-skip-forward"></i>
+					</button>
+				</div>
+
+				{# Feedback #}
+				<div data-number-practice-target="feedback"></div>
+
+				{# Hints #}
+				<div class="text-center text-muted small mt-4">
+					<p class="mb-0">Appuyez sur <kbd>Entree</kbd> pour valider votre reponse</p>
+				</div>
+
+				{# Reference table #}
+				<div class="mt-5">
+					<h5 class="fw-bold mb-3">
+						<i class="bi bi-table me-2"></i>Reference
+					</h5>
+					<div class="table-responsive">
+						<table class="table table-sm table-bordered">
+							<thead>
+								<tr>
+									<th>Nombre</th>
+									<th>Kanji</th>
+									<th>Lecture</th>
+									<th>Romaji</th>
+								</tr>
+							</thead>
+							<tbody>
+								{% for n in numbers %}
+									<tr>
+										<td>{{ n.number }}</td>
+										<td style="font-size: 1.2rem;">{{ n.kanji }}</td>
+										<td>{{ n.reading }}</td>
+										<td>{{ n.romaji }}</td>
+									</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

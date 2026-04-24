@@ -1,0 +1,102 @@
+{% extends 'course/_layout.html.twig' %}
+
+{% block title %}Japonais - Parcours{% endblock %}
+
+{% block breadcrumb %}
+	<li class="breadcrumb-item active">Japonais</li>
+{% endblock %}
+
+{% block course_content %}
+	<div class="text-center mb-4">
+		<span style="font-size: 4rem; font-family: serif;">あ</span>
+		<h1 class="fw-bold mt-3">Parcours Japonais</h1>
+		<p class="text-muted fs-5">Apprenez les kana et les nombres japonais, etape par etape.</p>
+	</div>
+
+	{# ── Progress bar ── #}
+	<div class="lesson-progress-overview mb-5">
+		<div class="d-flex justify-content-between align-items-center mb-2">
+			<span class="fw-bold">Progression globale</span>
+			<span class="text-muted">{{ completedCount }}/{{ totalLessons }} lecons &mdash; {{ progressPercent }}%</span>
+		</div>
+		<div class="lesson-progress-bar">
+			<div class="lesson-progress-fill" style="width: {{ progressPercent }}%"></div>
+		</div>
+	</div>
+
+	{# ── Modules & Lessons ── #}
+	{% set firstIncomplete = null %}
+	{% for module in modules %}
+		<div class="lesson-module mb-4">
+			<h3 class="lesson-module-title">
+				<span class="lesson-module-icon">
+					{% if module.slug == 'introduction' %}
+						<i class="bi bi-book"></i>
+					{% elseif module.slug starts with 'hiragana' %}
+						<span style="font-family: serif;">あ</span>
+					{% elseif module.slug == 'katakana' %}
+						<span style="font-family: serif;">ア</span>
+					{% elseif module.slug == 'numbers' %}
+						<i class="bi bi-123"></i>
+					{% endif %}
+				</span>
+				{{ module.title }}
+			</h3>
+
+			<div class="lesson-card-grid">
+				{% for lesson in module.lessons %}
+					{% set isCompleted = lesson.slug in completedSlugs %}
+					{% set isCurrent = not isCompleted and firstIncomplete is null %}
+					{% if isCurrent %}
+						{% set firstIncomplete = lesson.slug %}
+					{% endif %}
+
+					<a href="{{ path('app_course_japanese_lesson', {slug: lesson.slug}) }}"
+					   class="lesson-card {% if isCompleted %}lesson-completed{% elseif isCurrent %}lesson-current{% else %}lesson-locked{% endif %}">
+						<div class="lesson-card-status">
+							{% if isCompleted %}
+								<span class="lesson-badge-done"><i class="bi bi-check-circle-fill"></i></span>
+							{% elseif isCurrent %}
+								<span class="lesson-badge-current"></span>
+							{% else %}
+								<span class="lesson-badge-locked"><i class="bi bi-lock-fill"></i></span>
+							{% endif %}
+						</div>
+						<div class="lesson-card-body">
+							<span class="lesson-card-order">{{ lesson.order }}</span>
+							<h5 class="lesson-card-title">{{ lesson.title }}</h5>
+							<p class="lesson-card-desc">{{ lesson.description }}</p>
+						</div>
+					</a>
+				{% endfor %}
+			</div>
+		</div>
+	{% endfor %}
+
+	{# ── Free tools ── #}
+	<hr class="my-5">
+	<h3 class="fw-bold mb-4"><i class="bi bi-tools me-2"></i>Outils libres</h3>
+	<div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+		<div class="col">
+			<a href="{{ path('app_course_japanese_flashcards') }}" class="course-activity-card h-100">
+				<div class="activity-icon">&#127183;</div>
+				<h5 class="fw-bold">Flashcards</h5>
+				<p class="text-muted small mb-0">Tous les hiragana et katakana en flashcards libres.</p>
+			</a>
+		</div>
+		<div class="col">
+			<a href="{{ path('app_course_japanese_numbers') }}" class="course-activity-card h-100">
+				<div class="activity-icon">&#128290;</div>
+				<h5 class="fw-bold">Nombres</h5>
+				<p class="text-muted small mb-0">Pratiquez les nombres japonais librement.</p>
+			</a>
+		</div>
+		<div class="col">
+			<a href="{{ path('app_course_japanese_drawing') }}" class="course-activity-card h-100">
+				<div class="activity-icon">&#9999;&#65039;</div>
+				<h5 class="fw-bold">Dessin</h5>
+				<p class="text-muted small mb-0">Canvas de dessin libre pour tous les kana.</p>
+			</a>
+		</div>
+	</div>
+{% endblock %}

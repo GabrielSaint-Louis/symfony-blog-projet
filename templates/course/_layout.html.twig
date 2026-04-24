@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+	<nav aria-label="breadcrumb" class="mb-4">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+			<li class="breadcrumb-item"><a href="{{ path('app_courses') }}">Cours</a></li>
+			{% block breadcrumb %}{% endblock %}
+		</ol>
+	</nav>
+
+	{% block course_content %}{% endblock %}
+{% endblock %}

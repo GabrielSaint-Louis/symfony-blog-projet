@@ -1,0 +1,60 @@
+{% extends 'course/_layout.html.twig' %}
+
+{% block title %}Go go go Gabriel - Cours{% endblock %}
+
+{% block breadcrumb %}
+	<li class="breadcrumb-item active">Go go go Gabriel</li>
+{% endblock %}
+
+{% block course_content %}
+	<div class="text-center mb-5">
+		<h1 class="fw-bold mb-2">Go go go Gabriel</h1>
+		<p class="text-muted fs-5">Choisis ta formation et progresse a ton rythme.</p>
+	</div>
+
+	<div class="row row-cols-1 row-cols-md-2 g-4 mb-5">
+		<div class="col">
+			<div class="card course-card h-100 border-0 shadow-sm">
+				<div class="course-card-header d-flex align-items-center justify-content-center" style="height: 220px; background: linear-gradient(135deg, #1a73e8 0%, #4fc3f7 100%);">
+					<span class="course-icon text-white">🌍</span>
+				</div>
+				<div class="card-body d-flex flex-column p-4">
+					<span class="badge bg-primary mb-2 align-self-start">Geographie</span>
+					<h4 class="card-title fw-bold">Quiz Geographie</h4>
+					<p class="card-text text-muted">Testez vos connaissances sur les capitales, les drapeaux et la localisation des pays sur la carte du monde. Quiz chronometre avec QCM.</p>
+					<ul class="list-unstyled text-muted small mb-3">
+						<li><i class="bi bi-check2 text-success me-2"></i>Capitales du monde</li>
+						<li><i class="bi bi-check2 text-success me-2"></i>Drapeaux des pays</li>
+						<li><i class="bi bi-check2 text-success me-2"></i>Carte interactive SVG</li>
+						<li><i class="bi bi-check2 text-success me-2"></i>Chronometre et score</li>
+					</ul>
+					<a href="{{ path('app_course_geography') }}" class="btn btn-primary mt-auto">
+						<i class="bi bi-play-fill me-1"></i>Commencer
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<div class="col">
+			<div class="card course-card h-100 border-0 shadow-sm">
+				<div class="course-card-header d-flex align-items-center justify-content-center" style="height: 220px; background: linear-gradient(135deg, #e74c3c 0%, #f39c12 100%);">
+					<span class="course-icon text-white" style="font-size: 5rem; font-family: serif;">あ</span>
+				</div>
+				<div class="card-body d-flex flex-column p-4">
+					<span class="badge bg-danger mb-2 align-self-start">Japonais</span>
+					<h4 class="card-title fw-bold">Parcours Japonais</h4>
+					<p class="card-text text-muted">21 lecons progressives pour maitriser les hiragana, katakana et nombres japonais. Theorie, pratique et quiz de validation.</p>
+					<ul class="list-unstyled text-muted small mb-3">
+						<li><i class="bi bi-check2 text-success me-2"></i>Parcours structure en 5 modules</li>
+						<li><i class="bi bi-check2 text-success me-2"></i>Theorie + flashcards + dessin par lecon</li>
+						<li><i class="bi bi-check2 text-success me-2"></i>Quiz de validation avec score</li>
+						<li><i class="bi bi-check2 text-success me-2"></i>Progression sauvegardee</li>
+					</ul>
+					<a href="{{ path('app_course_japanese') }}" class="btn btn-danger mt-auto">
+						<i class="bi bi-play-fill me-1"></i>Commencer
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

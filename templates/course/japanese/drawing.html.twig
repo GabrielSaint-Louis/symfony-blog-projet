@@ -1,0 +1,124 @@
+{% extends 'course/_layout.html.twig' %}
+
+{% block title %}Dessin Kana - Japonais{% endblock %}
+
+{% block breadcrumb %}
+	<li class="breadcrumb-item"><a href="{{ path('app_course_japanese') }}">Japonais</a></li>
+	<li class="breadcrumb-item active">Dessin</li>
+{% endblock %}
+
+{% block course_content %}
+	<div class="row justify-content-center">
+		<div class="col-lg-10">
+			<div
+				data-controller="kana-drawing"
+				data-kana-drawing-hiragana-value="{{ hiragana|json_encode|e('html_attr') }}"
+				data-kana-drawing-katakana-value="{{ katakana|json_encode|e('html_attr') }}"
+				data-kana-drawing-mode-value="hiragana"
+				data-kana-drawing-set-value="basic">
+
+				<h4 class="fw-bold text-center mb-4">
+					<i class="bi bi-pencil me-2"></i>Pratiquer l'ecriture
+				</h4>
+
+				{# Mode selector: Hiragana / Katakana #}
+				<div class="d-flex justify-content-center gap-2 mb-3">
+					<button type="button" class="btn btn-sm btn-outline-primary active"
+						value="hiragana"
+						data-kana-drawing-target="modeSelector"
+						data-action="click->kana-drawing#changeMode">Hiragana</button>
+					<button type="button" class="btn btn-sm btn-outline-primary"
+						value="katakana"
+						data-kana-drawing-target="modeSelector"
+						data-action="click->kana-drawing#changeMode">Katakana</button>
+				</div>
+
+				{# Set selector #}
+				<div class="d-flex justify-content-center gap-2 mb-4 flex-wrap">
+					<button type="button" class="btn btn-sm btn-outline-secondary active"
+						value="basic"
+						data-kana-drawing-target="setSelector"
+						data-action="click->kana-drawing#changeSet">Basique</button>
+					<button type="button" class="btn btn-sm btn-outline-secondary"
+						value="dakuten"
+						data-kana-drawing-target="setSelector"
+						data-action="click->kana-drawing#changeSet">Dakuten</button>
+					<button type="button" class="btn btn-sm btn-outline-secondary"
+						value="handakuten"
+						data-kana-drawing-target="setSelector"
+						data-action="click->kana-drawing#changeSet">Handakuten</button>
+					<button type="button" class="btn btn-sm btn-outline-secondary"
+						value="combo"
+						data-kana-drawing-target="setSelector"
+						data-action="click->kana-drawing#changeSet">Combo</button>
+					<button type="button" class="btn btn-sm btn-outline-secondary"
+						value="all"
+						data-kana-drawing-target="setSelector"
+						data-action="click->kana-drawing#changeSet">Tous</button>
+				</div>
+
+				<div class="row g-4">
+					{# Reference character #}
+					<div class="col-md-4 text-center">
+						<div class="card border-0 shadow-sm p-4">
+							<p class="text-muted small mb-2">Caractere de reference</p>
+							<div class="drawing-reference-char" data-kana-drawing-target="referenceChar">あ</div>
+							<p class="fs-4 fw-bold mt-2" data-kana-drawing-target="referenceRomaji">a</p>
+							<p class="text-muted small" data-kana-drawing-target="progressText">1 / 46</p>
+
+							{# Navigation #}
+							<div class="d-flex justify-content-center gap-2 mt-3">
+								<button type="button" class="btn btn-sm btn-outline-secondary" data-action="click->kana-drawing#prevChar">
+									<i class="bi bi-arrow-left"></i>
+								</button>
+								<button type="button" class="btn btn-sm btn-outline-secondary" data-action="click->kana-drawing#nextChar">
+									<i class="bi bi-arrow-right"></i>
+								</button>
+							</div>
+						</div>
+					</div>
+
+					{# Drawing canvas #}
+					<div class="col-md-8">
+						<div class="card border-0 shadow-sm p-4">
+							<p class="text-muted small mb-2 text-center">Dessinez ici</p>
+
+							{# Tools #}
+							<div class="drawing-tools mb-3 justify-content-center">
+								<button type="button" class="btn btn-sm btn-outline-danger" data-action="click->kana-drawing#clear" title="Tout effacer">
+									<i class="bi bi-trash"></i> Effacer
+								</button>
+								<button type="button" class="btn btn-sm btn-outline-warning" data-action="click->kana-drawing#undo" title="Annuler le dernier trait">
+									<i class="bi bi-arrow-counterclockwise"></i> Annuler
+								</button>
+								<button type="button" class="btn btn-sm btn-outline-info" data-action="click->kana-drawing#toggleGuide" data-kana-drawing-target="guideToggle" title="Afficher/masquer le guide">
+									<i class="bi bi-eye"></i> Guide
+								</button>
+								<div class="d-flex align-items-center gap-2 ms-2">
+									<label class="small text-muted mb-0">Taille :</label>
+									<input type="range" min="1" max="12" value="4" class="form-range" style="width: 80px;" data-kana-drawing-target="brushSize">
+								</div>
+							</div>
+
+							{# Canvas #}
+							<div class="text-center">
+								<div class="drawing-canvas-container d-inline-block">
+									<canvas data-kana-drawing-target="canvas" width="400" height="400"></canvas>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				{# Keyboard hints #}
+				<div class="text-center text-muted small mt-4">
+					<p class="mb-0">
+						<kbd>&larr;</kbd> precedent &middot;
+						<kbd>&rarr;</kbd> suivant &middot;
+						<kbd>Ctrl+Z</kbd> annuler
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

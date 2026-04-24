@@ -1,0 +1,104 @@
+{% extends 'course/_layout.html.twig' %}
+
+{% block title %}Flashcards Kana - Japonais{% endblock %}
+
+{% block breadcrumb %}
+	<li class="breadcrumb-item"><a href="{{ path('app_course_japanese') }}">Japonais</a></li>
+	<li class="breadcrumb-item active">Flashcards</li>
+{% endblock %}
+
+{% block course_content %}
+	<div class="row justify-content-center">
+		<div class="col-lg-8">
+			<div
+				data-controller="flashcard"
+				data-flashcard-hiragana-value="{{ hiragana|json_encode|e('html_attr') }}"
+				data-flashcard-katakana-value="{{ katakana|json_encode|e('html_attr') }}"
+				data-flashcard-mode-value="hiragana"
+				data-flashcard-set-value="basic">
+
+				<h4 class="fw-bold text-center mb-4">
+					<i class="bi bi-card-text me-2"></i>Flashcards Kana
+				</h4>
+
+				{# Mode selector: Hiragana / Katakana #}
+				<div class="d-flex justify-content-center gap-2 mb-3">
+					<button type="button" class="btn btn-sm btn-outline-primary active"
+						value="hiragana"
+						data-flashcard-target="modeSelector"
+						data-action="click->flashcard#changeMode">Hiragana</button>
+					<button type="button" class="btn btn-sm btn-outline-primary"
+						value="katakana"
+						data-flashcard-target="modeSelector"
+						data-action="click->flashcard#changeMode">Katakana</button>
+				</div>
+
+				{# Set selector #}
+				<div class="d-flex justify-content-center gap-2 mb-4 flex-wrap">
+					<button type="button" class="btn btn-sm btn-outline-secondary active"
+						value="basic"
+						data-flashcard-target="setSelector"
+						data-action="click->flashcard#changeSet">Basique (46)</button>
+					<button type="button" class="btn btn-sm btn-outline-secondary"
+						value="dakuten"
+						data-flashcard-target="setSelector"
+						data-action="click->flashcard#changeSet">Dakuten (20)</button>
+					<button type="button" class="btn btn-sm btn-outline-secondary"
+						value="handakuten"
+						data-flashcard-target="setSelector"
+						data-action="click->flashcard#changeSet">Handakuten (5)</button>
+					<button type="button" class="btn btn-sm btn-outline-secondary"
+						value="combo"
+						data-flashcard-target="setSelector"
+						data-action="click->flashcard#changeSet">Combo (33)</button>
+					<button type="button" class="btn btn-sm btn-outline-secondary"
+						value="all"
+						data-flashcard-target="setSelector"
+						data-action="click->flashcard#changeSet">Tous</button>
+				</div>
+
+				{# Progress bar #}
+				<div class="quiz-progress-bar mb-2">
+					<div class="quiz-progress-fill" data-flashcard-target="progress" style="width: 0%"></div>
+				</div>
+				<p class="text-muted small text-center mb-4" data-flashcard-target="progressText">1 / 46</p>
+
+				{# Flashcard #}
+				<div class="flashcard-container mb-4" data-action="click->flashcard#flip">
+					<div class="flashcard-inner" data-flashcard-target="card">
+						<div class="flashcard-front" data-flashcard-target="front">あ</div>
+						<div class="flashcard-back" data-flashcard-target="back">a</div>
+					</div>
+				</div>
+
+				{# Controls #}
+				<div class="d-flex justify-content-center gap-3 mb-3">
+					<button type="button" class="btn btn-outline-secondary" data-action="click->flashcard#previous">
+						<i class="bi bi-arrow-left me-1"></i>Precedent
+					</button>
+					<button type="button" class="btn btn-primary" data-action="click->flashcard#flip">
+						<i class="bi bi-arrow-repeat me-1"></i>Retourner
+					</button>
+					<button type="button" class="btn btn-outline-secondary" data-action="click->flashcard#next">
+						Suivant<i class="bi bi-arrow-right ms-1"></i>
+					</button>
+				</div>
+
+				<div class="text-center mb-4">
+					<button type="button" class="btn btn-sm btn-outline-warning" data-action="click->flashcard#shuffle">
+						<i class="bi bi-shuffle me-1"></i>Melanger
+					</button>
+				</div>
+
+				{# Keyboard hints #}
+				<div class="text-center text-muted small">
+					<p class="mb-0">
+						<kbd>Espace</kbd> retourner &middot;
+						<kbd>&larr;</kbd> precedent &middot;
+						<kbd>&rarr;</kbd> suivant
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

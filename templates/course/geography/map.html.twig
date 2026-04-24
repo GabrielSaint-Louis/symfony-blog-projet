@@ -1,0 +1,90 @@
+{% extends 'course/_layout.html.twig' %}
+
+{% block title %}Quiz Carte - Geographie{% endblock %}
+
+{% block breadcrumb %}
+	<li class="breadcrumb-item"><a href="{{ path('app_course_geography') }}">Geographie</a></li>
+	<li class="breadcrumb-item active">Carte</li>
+{% endblock %}
+
+{% block course_content %}
+	<div class="row justify-content-center">
+		<div class="col-lg-10">
+			<div
+				data-controller="geography-map"
+				data-geography-map-questions-value="{{ questions|json_encode|e('html_attr') }}"
+				data-geography-map-svg-url-value="{{ asset('images/courses/world-map.svg') }}"
+				data-geography-map-api-url-value="{{ path('app_course_geography_api', {type: 'map'}) }}">
+
+				{# Quiz area #}
+				<div data-geography-map-target="quizArea">
+					{# Header with timer and score #}
+					<div class="d-flex justify-content-between align-items-center mb-4">
+						<div>
+							<h4 class="fw-bold mb-0">
+								<i class="bi bi-map me-2"></i>Quiz Carte
+							</h4>
+						</div>
+						<div class="d-flex align-items-center gap-4">
+							<div class="text-center">
+								<small class="text-muted d-block">Score</small>
+								<span class="fw-bold fs-5" data-geography-map-target="scoreDisplay">0</span>
+							</div>
+							<div class="text-center">
+								<small class="text-muted d-block">Temps</small>
+								<span class="quiz-timer" data-geography-map-target="timerDisplay">00:00.0</span>
+							</div>
+						</div>
+					</div>
+
+					{# Progress bar #}
+					<div class="quiz-progress-bar mb-2">
+						<div class="quiz-progress-fill" data-geography-map-target="progressFill" style="width: 0%"></div>
+					</div>
+					<p class="text-muted small mb-4" data-geography-map-target="progressText">Question 1 / 10</p>
+
+					{# Question #}
+					<div class="card border-0 shadow-sm p-3 mb-4">
+						<h5 class="fw-bold text-center mb-3" data-geography-map-target="questionText"></h5>
+						<div class="world-map-container" data-geography-map-target="mapContainer">
+							<div class="text-center text-muted py-5">
+								<div class="spinner-border" role="status">
+									<span class="visually-hidden">Chargement...</span>
+								</div>
+								<p class="mt-2">Chargement de la carte...</p>
+							</div>
+						</div>
+					</div>
+
+					{# Options #}
+					<div data-geography-map-target="optionsContainer"></div>
+
+					{# Feedback #}
+					<div data-geography-map-target="feedback"></div>
+				</div>
+
+				{# Result area #}
+				<div class="card quiz-result-card border-0 shadow-sm d-none" data-geography-map-target="resultArea">
+					<div class="mb-4">
+						<span style="font-size: 4rem;">🗺️</span>
+					</div>
+					<h2 class="fw-bold mb-3">Quiz termine !</h2>
+					<div class="quiz-score-badge text-primary mb-2" data-geography-map-target="resultScore">0 / 10</div>
+					<p class="text-muted mb-2">
+						Temps :
+						<strong data-geography-map-target="resultTime">00:00.0</strong>
+					</p>
+					<p class="fs-5 mb-4" data-geography-map-target="resultMessage"></p>
+					<div class="d-flex justify-content-center gap-3">
+						<button type="button" class="btn btn-primary" data-action="click->geography-map#restart">
+							<i class="bi bi-arrow-clockwise me-1"></i>Recommencer
+						</button>
+						<a href="{{ path('app_course_geography') }}" class="btn btn-outline-secondary">
+							<i class="bi bi-arrow-left me-1"></i>Retour
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}
